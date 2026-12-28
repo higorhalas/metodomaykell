@@ -4,44 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1012">
-<title>Grupos de Peças / Maykell Gomes</title>
-<meta name="description" content="Escolha o seu carro e entre no grupo de peças no WhatsApp. Grátis.">
-<meta property="og:title" content="Grupos de Peças / Maykell Gomes">
-<meta property="og:description" content="Escolha o seu carro e entre no grupo de peças no WhatsApp. Grátis.">
-<meta property="og:image" content="https://metodomaykell.com.br/bio/f-250.jpg">
+<title>Pesquise sua peça / Maykell Gomes</title>
+<meta name="description" content="Diga a peça e o carro. A gente procura no Mercado Livre e manda o link no seu WhatsApp. Grátis.">
+<meta property="og:title" content="Pesquise sua peça de qualquer carro">
+<meta property="og:description" content="Diga a peça e o carro. A gente procura no Mercado Livre e manda o link no seu WhatsApp. Grátis.">
+<meta property="og:image" content="https://metodomaykell.com.br/bio/carro.jpg">
 <!--
   LINK DA BIO DO MAYKELL - metodomaykell.com.br/bio/ - 28/12/2026
-  Um cartao por carro, cada um abre direto o grupo do WhatsApp. Visual do catalogo das Brutas (garimpo-plataforma/web/app.css),
-  sem o nome Brutas Nacionais, que ainda nao foi divulgado. Fotos ilustrativas de IA.
-  Os convites sao os mesmos das paginas de cada carro: o conferir_convites.py le todo .html do site a cada 10 min
-  e troca aqui tambem quando um convite cai ou o grupo lota.
-  Carro novo: copiar um <li> e trocar convite, foto e nome.
+  Pesquisa de peça de qualquer carro: os 2 campos montam a mensagem e abrem o WhatsApp do número oficial (41 98710-5489), que
+  o vigiar_oficial.py responde. Os campos são obrigatórios porque mensagem sem peça ou sem carro ("oi") fica sem resposta.
+  Mudou o texto da mensagem: testar no classificador (CLASSIFICAR_DM) antes. "Vim do Instagram" serve pra contar quem veio daqui.
+  Nada do que a pessoa digita é guardado: vai só pro WhatsApp dela.
 -->
 <style>
-:root{--fundo:#0e1012;--texto:#f2efe9;--suave:#a8a29a;--acento:#ff6b1a}
+:root{--fundo:#0e1012;--cartao:#15181b;--linha:rgba(255,255,255,.09);--texto:#f2efe9;--suave:#a8a29a;--acento:#ff6b1a}
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{background:var(--fundo);color:var(--texto);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:560px;margin:0 auto;padding:20px 16px 0}
-.perfil{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--suave)}
-.perfil img{width:44px;height:44px;border-radius:50%}
-.perfil b{display:block;color:var(--texto);font-size:15px;line-height:1.3}
-h1{font-size:38px;line-height:1.05;font-weight:900;letter-spacing:-.02em;margin-top:18px}
+main{max-width:560px;margin:0 auto}
+.carro{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 72%,transparent)}
+.perfil{display:flex;align-items:center;gap:10px;padding:12px 16px 4px;font-size:13px;line-height:1.3;color:var(--suave)}
+.perfil img{width:40px;height:40px;border-radius:50%}
+.perfil b{display:block;color:var(--texto);font-size:15px}
+.corpo{padding:0 16px}
+h1{font-size:36px;line-height:1.05;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
 h1 em{color:var(--acento)}
-.sub{font-size:18px;margin:4px 0 16px}
-ul{list-style:none;display:grid;gap:8px}
-.carro{position:relative;display:flex;flex-direction:column;justify-content:center;height:88px;padding-left:16px;border-radius:16px;overflow:hidden;background:#121416;border:1px solid rgba(255,255,255,.07);color:inherit;text-decoration:none;transition:border-color .3s;-webkit-tap-highlight-color:transparent}
-.carro img{position:absolute;right:0;top:0;width:auto;height:100%;aspect-ratio:2/1;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%);mask-image:linear-gradient(90deg,transparent,#000 28%)}
-.carro>:not(img){position:relative}
-.carro small{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
-.carro strong{font-size:23px;font-weight:900;font-style:italic;letter-spacing:-.01em;line-height:1.15}
-.carro .ir{font-size:13px;font-weight:600;margin-top:3px}
-.ir::after{content:"\2192";color:var(--acento);margin-left:6px}
-@media (max-width:350px){.carro img{right:-32px}}
-.carro:hover,.carro:active{border-color:var(--acento)}
-.carro:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
-footer{max-width:560px;margin:0 auto;padding:22px 16px 36px;color:#8b867e;font-size:12px}
+.sub{font-size:17px;line-height:1.45;margin:10px 0 18px;color:#d5d0c8}
+form{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:16px;scroll-margin-top:16px}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+input{width:100%;height:50px;margin-bottom:14px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:var(--fundo);color:var(--texto);font:inherit;font-size:17px}
+input::placeholder{color:#8b867e}
+input:focus{outline:2px solid var(--acento);outline-offset:1px;border-color:transparent}
+.botao{display:flex;align-items:center;justify-content:center;width:100%;height:56px;border:0;border-radius:14px;background:var(--acento);color:#140a04;font:inherit;font-size:18px;font-weight:800;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.botao:hover{background:#ff8038}
+.botao:focus-visible{outline:3px solid var(--texto);outline-offset:3px}
+.dica{font-size:13px;color:var(--suave);text-align:center;margin-top:10px}
+h2{font-size:24px;line-height:1.15;font-weight:900;letter-spacing:-.01em;margin:40px 0 16px}
+ol{list-style:none;counter-reset:p}
+ol li{counter-increment:p;position:relative;padding:0 0 18px 44px}
+ol li::before{content:counter(p);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--acento);color:var(--acento);font-size:14px;font-weight:800;line-height:25px;text-align:center}
+ol b{display:block}
+ol span{display:block;color:var(--suave);font-size:15px;text-wrap:balance}
+.conversa{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:16px;display:grid;gap:10px;font-size:15px;line-height:1.42}
+.conversa p{max-width:88%;padding:10px 13px;border-radius:14px}
+.eu{justify-self:end;background:#17493a;border-bottom-right-radius:4px!important}
+.ele{justify-self:start;background:#23282c;border-bottom-left-radius:4px!important}
+.ele u{color:#7cc4f5;text-decoration-thickness:1px;text-underline-offset:2px}
+.nota{font-size:13px;color:var(--suave);margin:10px 0 28px}
+footer{padding:28px 0 40px;color:#8b867e;font-size:12px}
+@media (max-width:350px){h1{font-size:31px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-<!-- Pixel da Meta: PageView na visita, Lead no clique pro grupo, igual as paginas de cada carro. -->
+<!-- Pixel da Meta: PageView na visita e Contact ao abrir o WhatsApp. Não usa Lead, que é a entrada nos grupos e o que as campanhas otimizam. -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','2067553607326684');fbq('track','PageView');
@@ -49,25 +63,48 @@ fbq('init','2067553607326684');fbq('track','PageView');
 </head>
 <body>
 <main>
-  <div class="perfil"><img src="/bio/maykell.jpg" alt="" width="44" height="44"><p><b>Maykell Gomes</b>Grupos de peças no WhatsApp, grátis</p></div>
-  <h1>Entre no <em>grupo</em></h1>
-  <p class="sub">Escolha o seu carro</p>
-  <ul>
-    <li><a class="carro" href="https://chat.whatsapp.com/EqvvozmQgX97Km5rANWjeA"><img src="/bio/f-250.jpg" alt=""><small>Ford</small><strong>F-250</strong><span class="ir">Entrar no grupo</span></a></li>
-    <li><a class="carro" href="https://chat.whatsapp.com/BF1l4TVZNs13OLL4zmzoAe"><img src="/bio/silverado.jpg" alt=""><small>Chevrolet</small><strong>Silverado</strong><span class="ir">Entrar no grupo</span></a></li>
-    <li><a class="carro" href="https://chat.whatsapp.com/GrX65LWvGxJKol03SRUd7g"><img src="/bio/d-20.jpg" alt=""><small>Também A-20 e C-20</small><strong>D-20</strong><span class="ir">Entrar no grupo</span></a></li>
-    <li><a class="carro" href="https://chat.whatsapp.com/EyrbX67OtIDDySxY8egB4B"><img src="/bio/f-1000.jpg" alt=""><small>Ford</small><strong>F-1000</strong><span class="ir">Entrar no grupo</span></a></li>
-    <li><a class="carro" href="https://chat.whatsapp.com/IS2N1BX98Jt8KqMzCnVKJi"><img src="/bio/s10.jpg" alt="" loading="lazy"><small>Também Blazer</small><strong>S10</strong><span class="ir">Entrar no grupo</span></a></li>
-    <li><a class="carro" href="https://chat.whatsapp.com/CyfxEBjzMlXEqyBEEPdKHP"><img src="/bio/f-4000.jpg" alt="" loading="lazy"><small>Também F-350</small><strong>F-4000</strong><span class="ir">Entrar no grupo</span></a></li>
-    <li><a class="carro" href="https://chat.whatsapp.com/CuccYDyM9RU5Klt9B0a6ps"><img src="/bio/hilux.jpg" alt="" loading="lazy"><small>Também SW4</small><strong>Hilux</strong><span class="ir">Entrar no grupo</span></a></li>
-    <li><a class="carro" href="https://chat.whatsapp.com/JgYiD8Dkldw7XPWyd0hSOL"><img src="/bio/troller.jpg" alt="" loading="lazy"><small>Troller</small><strong>T4</strong><span class="ir">Entrar no grupo</span></a></li>
-    <li><a class="carro" href="https://chat.whatsapp.com/K6VUxUhs0Ml35834kCcP1g"><img src="/bio/bmw-f30.jpg" alt="" loading="lazy"><small>BMW</small><strong>320i F30</strong><span class="ir">Entrar no grupo</span></a></li>
-  </ul>
+  <div class="perfil"><img src="/bio/maykell.jpg" alt="" width="40" height="40"><p><b>Maykell Gomes</b>Pesquisa de peças, grátis</p></div>
+  <img class="carro" src="/bio/carro.jpg" alt="" width="1120" height="460">
+  <div class="corpo">
+    <h1>Pesquise sua peça de <em>qualquer carro</em></h1>
+    <p class="sub">Diga qual é a peça e o carro. A gente procura no Mercado Livre e manda o link no seu WhatsApp.</p>
+    <form id="pesquisa">
+      <label for="peca">Qual peça?</label>
+      <input id="peca" required maxlength="140" autocomplete="off" enterkeyhint="next" placeholder="Ex.: farol direito">
+      <label for="carro">Qual carro e ano?</label>
+      <input id="carro" required maxlength="80" autocomplete="off" enterkeyhint="go" placeholder="Ex.: Gol G5 2012">
+      <button class="botao">Pesquisar no WhatsApp</button>
+      <p class="dica">A mensagem já vai pronta, é só enviar.</p>
+    </form>
+
+    <h2>Como funciona</h2>
+    <ol>
+      <li><b>Escreva a peça e o carro</b><span>Detalhe ajuda: lado, motor, versão.</span></li>
+      <li><b>Envie a mensagem no WhatsApp</b><span>Se faltar algo, a gente pergunta por lá.</span></li>
+      <li><b>Receba o link do anúncio</b><span>Com o preço e os anos em que serve. Só mandamos quando achamos a peça certa.</span></li>
+    </ol>
+
+    <h2>Veja um exemplo</h2>
+    <div class="conversa">
+      <p class="eu">Procuro o farol direito do Gol G5</p>
+      <p class="ele">Achei o farol do Gol G5 lado direito (passageiro), foco duplo com máscara cromada, em loja oficial com garantia de 90 dias. Vem 1 farol, sem lâmpada.<br><br>Preço: R$ 254,99<br>Aplicação: Gol G5 2008 a 2013<br><br><u>Link do anúncio no Mercado Livre</u></p>
+    </div>
+    <p class="nota">Resposta de 20/12/2026, resumida. O preço pode mudar.</p>
+    <a class="botao" href="#pesquisa">Pesquisar minha peça</a>
+    <footer>Publicidade: os links são de afiliado do Mercado Livre. Se você comprar por eles, a gente pode receber uma comissão, sem custo a mais pra você. Pesquisa e respostas automáticas. Imagem ilustrativa.</footer>
+  </div>
 </main>
-<footer>Publicidade: as indicações dos grupos usam links de afiliado. Imagens ilustrativas.</footer>
 <script>
-// Segura 300 ms antes de abrir o WhatsApp pro Lead sair antes da troca de pagina.
-document.querySelectorAll('.carro').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();fbq('track','Lead',{content_name:a.querySelector('strong').textContent});setTimeout(function(){location.href=a.href},300)})});
+document.getElementById('pesquisa').addEventListener('submit',function(e){
+  e.preventDefault();
+  var peca=document.getElementById('peca'),carro=document.getElementById('carro'),
+      limpa=function(c){return c.value=c.value.trim().replace(/\s+/g,' ').replace(/[.\s]+$/,'')};
+  if(!limpa(peca)){peca.focus();return}
+  if(!limpa(carro)){carro.focus();return}
+  var zap='https://wa.me/5541987105489?text='+encodeURIComponent('Oi, Maykell! Vim do Instagram. Procuro esta peça: '+peca.value+'. Carro: '+carro.value+'.');
+  fbq('track','Contact',{content_name:'Pesquisa qualquer carro'});
+  setTimeout(function(){location.href=zap},300); // 300 ms pro Contact sair antes da troca de página
+});
 </script>
 </body>
 </html>
